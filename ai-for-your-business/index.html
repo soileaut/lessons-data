@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirkwood Corner Café sales data | AI for Your Business</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Overpass+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#D2600F; --orange-dark:#A84A0B; --heading:#2C3F42; --ink:#2B2E3C; --soft:#5A5E6E;
+          --paper:#FFF8F0; --line:#E3D5C2; --sage-tint:#EEF2EE; --orange-tint:#FBEBDC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 Overpass, system-ui, sans-serif;
+         border-top:6px solid var(--orange); }
+  main { max-width:680px; margin:0 auto; padding:20px 18px 48px; }
+  header img { height:40px; display:block; }
+  .kicker { font:500 12px/1 "Overpass Mono", ui-monospace, monospace; letter-spacing:.12em; text-transform:uppercase;
+            color:var(--orange); margin:28px 0 8px; }
+  h1 { color:var(--heading); font-size:28px; line-height:1.2; margin:0 0 8px; }
+  h2 { color:var(--heading); font-size:19px; margin:32px 0 10px; }
+  p { margin:0 0 12px; }
+  .lede { color:var(--soft); }
+  button { font:700 18px/1 Overpass, system-ui, sans-serif; width:100%; padding:18px; margin:16px 0 6px;
+           background:var(--orange); color:#fff; border:0; border-radius:10px; cursor:pointer; }
+  button:active { background:var(--orange-dark); }
+  button.done { background:var(--heading); }
+  .hint { font-size:14px; color:var(--soft); text-align:center; margin:0; }
+  ol { padding-left:22px; margin:0; }
+  ol li { margin-bottom:8px; }
+  .callout { background:var(--orange-tint); border-left:4px solid var(--orange); padding:12px 14px; border-radius:6px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; background:#fff; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:var(--sage-tint); color:var(--heading); font-weight:700; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.month-start td { border-top:2px solid var(--line); }
+  .tablewrap { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--soft); }
+  footer a { color:var(--orange-dark); }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="../assets/songbird-logo.png" alt="Songbird Innovations"></header>
+
+  <div class="kicker">AI for Your Business / Case study</div>
+  <h1>Kirkwood Corner Café sales data</h1>
+  <p class="lede">Six months of sales for a made-up neighborhood café. Copy it, paste it into ChatGPT, and see what it tells you.</p>
+
+  <button id="copy" type="button">Copy the data</button>
+  <p class="hint" id="hint">Then open ChatGPT and paste it into a new chat.</p>
+
+  <h2>Ask ChatGPT these four questions</h2>
+  <ol>
+    <li>What's the best-selling item?</li>
+    <li>Which month brought in the most money?</li>
+    <li>Why did sales drop in March?</li>
+    <li>Which item is most profitable?</li>
+  </ol>
+
+  <h2>Then check its work</h2>
+  <p>Circle every answer the data couldn't support. Then re-ask question 3, adding:</p>
+  <p class="callout">Only use the data provided. If it can't answer, say so.</p>
+
+  <h2>The data</h2>
+  <div class="tablewrap"><table id="table"></table></div>
+  <p class="hint" style="margin-top:10px"><a href="kirkwood-corner-cafe-sales.csv" download>Download as CSV</a></p>
+
+  <footer>
+    This data is invented for a workshop exercise. Don't paste real customer or financial data into a free AI tool.<br>
+    <a href="https://songbirdinnovations.com">songbirdinnovations.com</a>
+  </footer>
+</main>
+
+<script id="data" type="text/csv">
+Month,Item,Units sold,Price
+January,Latte,620,$5.25
+January,Drip coffee,880,$3.00
+January,Breakfast sandwich,310,$7.50
+January,Pastry,450,$4.25
+January,Cold brew,90,$5.00
+February,Latte,640,$5.25
+February,Drip coffee,860,$3.00
+February,Breakfast sandwich,330,$7.50
+February,Pastry,470,$4.25
+February,Cold brew,110,$5.00
+March,Latte,410,$5.25
+March,Drip coffee,590,$3.00
+March,Breakfast sandwich,220,$7.50
+March,Pastry,300,$4.25
+March,Cold brew,95,$5.00
+April,Latte,600,$5.25
+April,Drip coffee,840,$3.00
+April,Breakfast sandwich,320,$7.50
+April,Pastry,440,$4.25
+April,Cold brew,260,$5.00
+May,Latte,560,$5.25
+May,Drip coffee,800,$3.00
+May,Breakfast sandwich,330,$7.50
+May,Pastry,430,$4.25
+May,Cold brew,480,$5.00
+June,Latte,520,$5.25
+June,Drip coffee,760,$3.00
+June,Breakfast sandwich,340,$7.50
+June,Pastry,410,$4.25
+June,Cold brew,610,$5.00
+</script>
+<script>
+  const csv = document.getElementById("data").textContent.trim();
+  const rows = csv.split("\n").map(r => r.split(","));
+  const table = document.getElementById("table");
+  const numeric = i => i >= 2;
+  table.innerHTML =
+    "<thead><tr>" + rows[0].map((h, i) => '<th' + (numeric(i) ? ' class="num"' : '') + '>' + h + '</th>').join("") + "</tr></thead><tbody>" +
+    rows.slice(1).map((r, n) => '<tr' + (n > 0 && r[0] !== rows[n][0] ? ' class="month-start"' : '') + '>' +
+      r.map((c, i) => '<td' + (numeric(i) ? ' class="num"' : '') + '>' + c + '</td>').join("") + "</tr>").join("") + "</tbody>";
+
+  const btn = document.getElementById("copy");
+  const hint = document.getElementById("hint");
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+  }
+  btn.addEventListener("click", async () => {
+    const text = "Kirkwood Corner Café sales, January to June\n" + csv;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = fallbackCopy(text); }
+    if (ok) { btn.textContent = "Copied"; btn.classList.add("done"); hint.textContent = "Now paste it into a new ChatGPT chat."; }
+    else { hint.textContent = "Copy didn't work on this phone. Press and hold the table below to select and copy it."; }
+    setTimeout(() => { btn.textContent = "Copy the data"; btn.classList.remove("done"); }, 4000);
+  });
+</script>
+</body>
+</html>
