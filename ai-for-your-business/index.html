@@ -34,8 +34,9 @@
   th, td { padding:7px 10px; border-bottom:1px solid var(--line); text-align:left; }
   th { background:var(--sage-tint); color:var(--heading); font-weight:700; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  @media (max-width:360px) { table { font-size:14px; } th, td { padding:6px 6px; } }
   tr.month-start td { border-top:2px solid var(--line); }
-  .tablewrap { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .tablewrap { border:1px solid var(--line); border-radius:8px; overflow-x:auto; }
   footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); font-size:14px; color:var(--soft); }
   footer a { color:var(--orange-dark); }
 </style>
